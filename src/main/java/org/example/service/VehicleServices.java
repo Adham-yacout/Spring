@@ -5,37 +5,46 @@ import org.example.interfaces.Tyres;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.Map;
+
 @Component
 public class VehicleServices {
 
-    @Autowired
-    private Speakers speakers;
-    private Tyres tyres;
-
-    public void playmusic(){
-        String music =speakers.makeSound();
-        System.out.println(music);
-    }
-
-    public void moveVehicle(){
-        String status = tyres.rotate();
-        System.out.println(status);
-    }
-
-    public Speakers getSpeakers() {
-        return speakers;
-    }
-
-    public void setSpeakers(Speakers speakers) {
-        this.speakers = speakers;
-    }
-
-    public Tyres getTyres() {
-        return tyres;
-    }
+    private final Map<String, Speakers> speakersMap; // all speakers
+    private final Map<String, Tyres> tyresMap;       // all tyres
 
     @Autowired
-    public void setTyres(Tyres tyres) {
-        this.tyres = tyres;
+    public VehicleServices(Map<String, Speakers> speakersMap, Map<String, Tyres> tyresMap) {
+        this.speakersMap = speakersMap;
+        this.tyresMap = tyresMap;
+    }
+
+    // Play music dynamically based on brand
+    public void playMusic(String brand) {
+        Speakers speakers = speakersMap.get(brand);
+        if (speakers != null) {
+            System.out.println(speakers.makeSound());
+        } else {
+            System.out.println("No speakers found for brand: " + brand);
+        }
+    }
+
+    // Move vehicle dynamically based on tyre type
+    public void moveVehicle(String tyreBrand) {
+        Tyres tyre = tyresMap.get(tyreBrand);
+        if (tyre != null) {
+            System.out.println(tyre.rotate());
+        } else {
+            System.out.println("No tyres found for brand: " + tyreBrand);
+        }
+    }
+
+    // Optional getters for testing
+    public Map<String, Speakers> getSpeakersMap() {
+        return speakersMap;
+    }
+
+    public Map<String, Tyres> getTyresMap() {
+        return tyresMap;
     }
 }

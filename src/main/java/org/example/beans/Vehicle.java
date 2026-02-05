@@ -1,13 +1,17 @@
 package org.example.beans;
 
+import org.example.interfaces.Speakers;
 import org.example.service.VehicleServices;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+
+import java.util.Map;
 
 @Component("vehicleBean")
 public class Vehicle {
     private String name="Honda";
     private final VehicleServices vehicleServices;
+
 
     @Autowired
     public Vehicle(VehicleServices vehicleServices){

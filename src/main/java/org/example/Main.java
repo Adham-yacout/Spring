@@ -11,12 +11,8 @@ public class Main {
         String[] persons = context.getBeanNamesForType(Person.class);
         Person person = context.getBean(Person.class);
         String[] names = context.getBeanNamesForType(Vehicle.class);
-        person.getVehicle().getVehicleServices().playmusic();
-        person.getVehicle().getVehicleServices().moveVehicle();
+        person.getVehicle().getVehicleServices().playMusic("bose");
+        person.getVehicle().getVehicleServices().moveVehicle("michelin");
 
-//        Vehicle Vehicle = context.getBean(Vehicle.class);
-//        System.out.println("Person name from Spring Context is: " + person.getName());
-//        System.out.println("Vehicle name from Spring Context is: " + Vehicle.getName());
-//        System.out.println("Vehicle that Person own is: " + person.getVehicle());
     }
 }

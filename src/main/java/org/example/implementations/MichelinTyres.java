@@ -5,8 +5,8 @@ import org.example.interfaces.Tyres;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 
-@Component
-@Primary
+@Component("michelin")
+
 public class MichelinTyres implements Tyres {
 
     public String rotate(){
